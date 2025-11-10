@@ -13,6 +13,7 @@ services:
       - PYTHONUNBUFFERED=1
     volumes:
       - ./backend:/app
+      - ./data:/app/data
     networks:
       - app-network
     healthcheck:

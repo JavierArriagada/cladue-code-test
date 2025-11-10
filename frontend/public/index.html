@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Docker App - Frontend + Backend</title>
+    <title>Mi Portfolio - Experiencias Laborales</title>
     <style>
         * {
             margin: 0;
@@ -15,247 +15,700 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 20px;
         }
 
         .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
             background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            width: 100%;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
         h1 {
             color: #333;
             margin-bottom: 10px;
-            text-align: center;
         }
 
-        .subtitle {
-            color: #666;
-            text-align: center;
-            margin-bottom: 30px;
+        .user-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
             font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
         }
 
-        .status-container {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 20px;
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Modal Login */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s;
+        }
+
+        .modal-header {
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
             margin-bottom: 20px;
         }
 
-        .status-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            margin-bottom: 10px;
-            background: white;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-
-        .status-label {
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
             font-weight: 600;
-            color: #333;
         }
 
-        .status-value {
-            color: #28a745;
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
             font-weight: 500;
         }
 
-        .message-box {
-            background: #e3f2fd;
-            border-left: 4px solid #2196f3;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-            display: none;
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
         }
 
-        .message-box.show {
-            display: block;
-            animation: slideIn 0.3s ease-out;
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .message-text {
-            color: #1976d2;
-            font-size: 16px;
-            line-height: 1.6;
-        }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        .loading {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .error {
-            color: #dc3545;
-        }
-
-        .tech-stack {
+        /* Experiencias */
+        .experiencias-header {
             display: flex;
-            justify-content: space-around;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 2px solid #f0f0f0;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: 15px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
-        .tech-item {
-            text-align: center;
+        .experiencias-header h2 {
+            color: #333;
         }
 
-        .tech-icon {
-            font-size: 40px;
+        .experiencias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .experiencia-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .experiencia-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .experiencia-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .experiencia-title {
+            flex: 1;
+        }
+
+        .experiencia-card h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .experiencia-card .empresa {
+            color: #666;
+            font-size: 18px;
+            font-weight: 600;
             margin-bottom: 10px;
         }
 
-        .tech-label {
+        .experiencia-card .fecha {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .experiencia-card .descripcion {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .tecnologias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tecnologia-tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 12px;
+            border-radius: 20px;
             font-size: 12px;
-            color: #666;
             font-weight: 600;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 15px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .experiencias-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🚀 Docker Full Stack App v2 v1</h1>
-        <p class="subtitle">Frontend TypeScript + Backend Python Flask</p>
+        <!-- Header -->
+        <header>
+            <div>
+                <h1>🚀 Mi Portfolio</h1>
+                <p>Experiencias Laborales</p>
+            </div>
+            <div class="user-info">
+                <span id="userGreeting" class="hidden"></span>
+                <button id="loginBtn" class="btn btn-primary" onclick="showLoginModal()">
+                    🔐 Iniciar Sesión
+                </button>
+                <button id="addExperienceBtn" class="btn btn-primary hidden" onclick="showAddExperienceModal()">
+                    ➕ Agregar Experiencia
+                </button>
+                <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">
+                    🚪 Cerrar Sesión
+                </button>
+            </div>
+        </header>
 
-        <div class="status-container">
-            <div class="status-item">
-                <span class="status-label">🎨 Frontend</span>
-                <span class="status-value" id="frontend-status">TypeScript/Node</span>
-            </div>
-            <div class="status-item">
-                <span class="status-label">⚙️ Backend</span>
-                <span class="status-value" id="backend-status">Checking...</span>
-            </div>
+        <!-- Sección de Experiencias -->
+        <div class="experiencias-header">
+            <h2>💼 Experiencias Laborales</h2>
         </div>
 
-        <button id="fetchBtn" onclick="fetchBackendMessage()">
-            Obtener Mensaje del Backend
-        </button>
-
-        <div class="message-box" id="messageBox">
-            <div class="message-text" id="messageText"></div>
+        <div id="experienciasContainer">
+            <div class="loading">Cargando experiencias...</div>
         </div>
+    </div>
 
-        <div class="tech-stack">
-            <div class="tech-item">
-                <div class="tech-icon">🐳</div>
-                <div class="tech-label">Docker</div>
+    <!-- Modal Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 Iniciar Sesión</h2>
+                <p>Ingresa tus credenciales de administrador</p>
             </div>
-            <div class="tech-item">
-                <div class="tech-icon">📘</div>
-                <div class="tech-label">TypeScript</div>
+            <div id="loginAlert"></div>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('loginModal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Ingresar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Agregar Experiencia -->
+    <div id="addExperienceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Nueva Experiencia</h2>
+                <p>Completa los datos de la experiencia laboral</p>
             </div>
-            <div class="tech-item">
-                <div class="tech-icon">🐍</div>
-                <div class="tech-label">Python</div>
-            </div>
-            <div class="tech-item">
-                <div class="tech-icon">⚡</div>
-                <div class="tech-label">Flask</div>
-            </div>
+            <div id="addExperienceAlert"></div>
+            <form onsubmit="addExperience(event)">
+                <div class="form-group">
+                    <label>Empresa *</label>
+                    <input type="text" id="empresa" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Cargo *</label>
+                    <input type="text" id="cargo" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Fecha Inicio * (YYYY-MM)</label>
+                    <input type="text" id="fechaInicio" class="form-control" placeholder="2020-01" required>
+                </div>
+                <div class="form-group">
+                    <label>Fecha Fin (YYYY-MM, dejar vacío si es actual)</label>
+                    <input type="text" id="fechaFin" class="form-control" placeholder="2022-12">
+                </div>
+                <div class="form-group">
+                    <label>Descripción *</label>
+                    <textarea id="descripcion" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tecnologías (separadas por coma)</label>
+                    <input type="text" id="tecnologias" class="form-control" placeholder="Python,Flask,Docker">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addExperienceModal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
     <script>
-        // Check health on load
-        window.addEventListener('load', checkHealth);
+        const API_URL = '/api';
+        let isAuthenticated = false;
 
-        async function checkHealth() {
+        // Inicializar
+        window.addEventListener('load', () => {
+            checkAuth();
+            loadExperiencias();
+        });
+
+        // Verificar autenticación
+        async function checkAuth() {
             try {
-                const response = await fetch('/health');
+                const response = await fetch(`${API_URL}/check-auth`, {
+                    credentials: 'include'
+                });
                 const data = await response.json();
+                isAuthenticated = data.authenticated;
 
-                if (data.backend && data.backend.status === 'ok') {
-                    document.getElementById('backend-status').textContent = '✓ Conectado';
-                    document.getElementById('backend-status').style.color = '#28a745';
+                if (isAuthenticated) {
+                    document.getElementById('loginBtn').classList.add('hidden');
+                    document.getElementById('addExperienceBtn').classList.remove('hidden');
+                    document.getElementById('logoutBtn').classList.remove('hidden');
+                    document.getElementById('userGreeting').classList.remove('hidden');
+                    document.getElementById('userGreeting').textContent = `👋 Hola, ${data.user}`;
                 } else {
-                    document.getElementById('backend-status').textContent = '✗ Error';
-                    document.getElementById('backend-status').style.color = '#dc3545';
+                    document.getElementById('loginBtn').classList.remove('hidden');
+                    document.getElementById('addExperienceBtn').classList.add('hidden');
+                    document.getElementById('logoutBtn').classList.add('hidden');
+                    document.getElementById('userGreeting').classList.add('hidden');
                 }
             } catch (error) {
-                document.getElementById('backend-status').textContent = '✗ Error';
-                document.getElementById('backend-status').style.color = '#dc3545';
+                console.error('Error checking auth:', error);
             }
         }
 
-        async function fetchBackendMessage() {
-            const btn = document.getElementById('fetchBtn');
-            const messageBox = document.getElementById('messageBox');
-            const messageText = document.getElementById('messageText');
-
-            btn.classList.add('loading');
-            btn.textContent = 'Cargando...';
-
+        // Cargar experiencias
+        async function loadExperiencias() {
             try {
-                const response = await fetch('/api/backend-message');
+                const response = await fetch(`${API_URL}/experiencias`);
                 const data = await response.json();
 
-                if (data.message) {
-                    messageText.innerHTML = `<strong>✓ Éxito:</strong> ${data.message}`;
-                    messageBox.classList.add('show');
-                    messageBox.style.background = '#e3f2fd';
-                    messageBox.style.borderLeftColor = '#2196f3';
-                } else if (data.error) {
-                    messageText.innerHTML = `<strong>✗ Error:</strong> ${data.error}`;
-                    messageBox.classList.add('show');
-                    messageBox.style.background = '#ffebee';
-                    messageBox.style.borderLeftColor = '#f44336';
+                if (data.success && data.experiencias.length > 0) {
+                    renderExperiencias(data.experiencias);
+                } else {
+                    showEmptyState();
                 }
-
-                checkHealth();
             } catch (error) {
-                messageText.innerHTML = `<strong>✗ Error:</strong> No se pudo conectar al servidor`;
-                messageBox.classList.add('show');
-                messageBox.style.background = '#ffebee';
-                messageBox.style.borderLeftColor = '#f44336';
-            } finally {
-                btn.classList.remove('loading');
-                btn.textContent = 'Obtener Mensaje del Backend';
+                console.error('Error loading experiencias:', error);
+                showError('Error al cargar las experiencias');
+            }
+        }
+
+        // Renderizar experiencias
+        function renderExperiencias(experiencias) {
+            const container = document.getElementById('experienciasContainer');
+            container.innerHTML = `
+                <div class="experiencias-grid">
+                    ${experiencias.map(exp => `
+                        <div class="experiencia-card">
+                            <div class="experiencia-header">
+                                <div class="experiencia-title">
+                                    <h3>${exp.cargo}</h3>
+                                    <div class="empresa">${exp.empresa}</div>
+                                    <div class="fecha">${exp.fecha_inicio} - ${exp.fecha_fin}</div>
+                                </div>
+                                ${isAuthenticated ? `
+                                    <button class="delete-btn" onclick="deleteExperience(${exp.id})" title="Eliminar">
+                                        ×
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div class="descripcion">${exp.descripcion}</div>
+                            ${exp.tecnologias && exp.tecnologias.length > 0 ? `
+                                <div class="tecnologias">
+                                    ${exp.tecnologias.map(tech => `
+                                        <span class="tecnologia-tag">${tech}</span>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Estado vacío
+        function showEmptyState() {
+            const container = document.getElementById('experienciasContainer');
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>📭 No hay experiencias aún</h3>
+                    <p>Inicia sesión para agregar tu primera experiencia laboral</p>
+                </div>
+            `;
+        }
+
+        // Mostrar/Ocultar modales
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('show');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginAlert').innerHTML = '';
+        }
+
+        function showAddExperienceModal() {
+            document.getElementById('addExperienceModal').classList.add('show');
+            document.getElementById('addExperienceAlert').innerHTML = '';
+            // Limpiar formulario
+            document.getElementById('empresa').value = '';
+            document.getElementById('cargo').value = '';
+            document.getElementById('fechaInicio').value = '';
+            document.getElementById('fechaFin').value = '';
+            document.getElementById('descripcion').value = '';
+            document.getElementById('tecnologias').value = '';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Login
+        async function login(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const alertDiv = document.getElementById('loginAlert');
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alertDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            ✓ ${data.message}
+                        </div>
+                    `;
+                    setTimeout(() => {
+                        closeModal('loginModal');
+                        checkAuth();
+                        loadExperiencias();
+                    }, 1000);
+                } else {
+                    alertDiv.innerHTML = `
+                        <div class="alert alert-error">
+                            ✗ ${data.message}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-error">
+                        ✗ Error al iniciar sesión
+                    </div>
+                `;
+            }
+        }
+
+        // Logout
+        async function logout() {
+            try {
+                await fetch(`${API_URL}/logout`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                checkAuth();
+                loadExperiencias();
+            } catch (error) {
+                console.error('Error logging out:', error);
+            }
+        }
+
+        // Agregar experiencia
+        async function addExperience(event) {
+            event.preventDefault();
+            const alertDiv = document.getElementById('addExperienceAlert');
+
+            const experiencia = {
+                empresa: document.getElementById('empresa').value,
+                cargo: document.getElementById('cargo').value,
+                fecha_inicio: document.getElementById('fechaInicio').value,
+                fecha_fin: document.getElementById('fechaFin').value || null,
+                descripcion: document.getElementById('descripcion').value,
+                tecnologias: document.getElementById('tecnologias').value.split(',').map(t => t.trim()).filter(t => t)
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/experiencias`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(experiencia)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alertDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            ✓ ${data.message}
+                        </div>
+                    `;
+                    setTimeout(() => {
+                        closeModal('addExperienceModal');
+                        loadExperiencias();
+                    }, 1000);
+                } else {
+                    alertDiv.innerHTML = `
+                        <div class="alert alert-error">
+                            ✗ ${data.message}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-error">
+                        ✗ Error al agregar experiencia
+                    </div>
+                `;
+            }
+        }
+
+        // Eliminar experiencia
+        async function deleteExperience(id) {
+            if (!confirm('¿Estás seguro de eliminar esta experiencia?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/experiencias/${id}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    loadExperiencias();
+                } else {
+                    alert(`Error: ${data.message}`);
+                }
+            } catch (error) {
+                alert('Error al eliminar experiencia');
+            }
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
             }
         }
     </script>

@@ -15,11 +15,15 @@ ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
+# Copiar script de entrada
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
 # Copiar código de la aplicación
 COPY . .
 
 # Exponer puerto
 EXPOSE 5000
 
-# Comando para ejecutar la aplicación con el ambiente virtual activado
-CMD ["/opt/venv/bin/python", "app.py"]
+# Comando para ejecutar la aplicación
+CMD ["/entrypoint.sh"]
